@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.1'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.register('runShardNode', JavaExec) {
+    group = 'application'
+    description = 'run a shaard'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'sharding.shard.ShardNode'
+}
+
+tasks.register('runRouter', JavaExec) {
+    group = 'application'
+    description = 'run the router'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'sharding.router.Router'
+}
+
+tasks.register('runCli', JavaExec) {
+    group = 'application'
+    description = 'run the cli'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'sharding.cli.CLI'
+    standardInput = System.in
+    standardOutput = System.out
+    errorOutput = System.err
+}
