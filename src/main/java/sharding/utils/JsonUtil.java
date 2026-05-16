@@ -24,6 +24,10 @@ public final class JsonUtil {
         return MAPPER.writeValueAsString(message);
     }
 
+    public static String writeObject(Object obj) throws JsonProcessingException {
+        return MAPPER.writeValueAsString(obj);
+    }
+
     public static Message error(String requestId, ErrorCode errorCode) {
         Message message = new Message();
         message.requestId = requestId;

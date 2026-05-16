@@ -24,4 +24,21 @@ public class Message {
     public String strategy;
     public Integer weight;
     public Boolean force;
+    public String txId;
+    public String operation;
+    public String vote;
+    public String decision;
+    public String kind;
+    public String account;
+    public Long amount;
+    public String fromAccount;
+    public String toAccount;
+    public String hook;
+    public Long delayMs;
+    public Integer rpcTimeoutMs;
+    public Integer rpcRetries;
+    public Long blockedTxCount;
+    public Long totalTxCount;
+    public Long blockedThresholdMs;
+    public Long walReplayMs;
 }
